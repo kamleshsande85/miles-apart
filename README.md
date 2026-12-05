@@ -1,17 +1,9 @@
-# VaniPanti — Spin, Spill & Chill 😈
+# Escape the Madness
 
-[Play the game](https://kamleshsande85.github.io/miles-apart/)
+[Play online](https://kamleshsande85.github.io/miles-apart/)
 
-A two-player friendship game with a synchronized wheel, truth, dare, roast, bold and mood cards, custom challenges, scoring and live text chat.
+A cooperative two-player escape game with six split-clue puzzles, a shared 20-minute timer, hints, live chat and original synthesized atmosphere audio.
 
-## Play online
-1. Enter a nickname and create a room.
-2. Share the six-character room code or copy the invite link.
-3. Your friend enters a nickname and joins.
-4. Either player spins; the selected player chooses a category and completes or skips the challenge.
+Create a mission, share its invite, have your partner join, and start the mission. Discuss your different clues and submit a combined answer. Wrong answers cost 15 seconds; hints cost 30 seconds. Local demo allows switching agent views.
 
-## Networking and privacy
-Uses PeerJS 1.5.5 from a public CDN and its public signaling service to establish a WebRTC data channel. No app-owned server, accounts or persistent chat storage. Room codes are not authentication. Keep both tabs open. Direct connections may fail on restrictive networks because no dedicated TURN service is configured. Reload and create a new room after disconnection. Local mode is available as a fallback. Custom challenges and scores are session-only.
-
-## Hosting
-Static HTML on GitHub Pages, main branch, root folder. No build step.
+Uses PeerJS public signaling and WebRTC. Both tabs must stay open. Restrictive networks may prevent direct connections; no dedicated TURN service is configured. Room codes are not authentication. Clues and answers are included in the client source; private clues are a gameplay convention, not a security boundary. Chat and progress are session-only. GitHub Pages serves the static site from main.
