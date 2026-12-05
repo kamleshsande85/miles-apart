@@ -1,23 +1,17 @@
-# Miles Apart, Still Together 💜
+# VaniPanti — Spin, Spill & Chill 😈
 
-A lightweight, mobile-friendly, long-distance friendship game. Built with HTML, CSS and vanilla JavaScript, with no installation, server, or login.
+[Play the game](https://kamleshsande85.github.io/miles-apart/)
 
-## Play
+A two-player friendship game with a synchronized wheel, truth, dare, roast, bold and mood cards, custom challenges, scoring and live text chat.
 
-Open [the game](https://kamleshsande85.github.io/miles-apart/) once GitHub Pages is enabled, or open `index.html` locally.
+## Play online
+1. Enter a nickname and create a room.
+2. Share the six-character room code or copy the invite link.
+3. Your friend enters a nickname and joins.
+4. Either player spins; the selected player chooses a category and completes or skips the challenge.
 
-- 20 Truth cards, 20 Dare cards, and 10 Mood Boosters
-- Surprise mode and non-repeating cards until a deck is exhausted
-- Two players with local turns and scoring
-- Add custom cards (saved in browser localStorage)
-- Copy challenge to chat, skip freely, and optional confetti
+## Networking and privacy
+Uses PeerJS 1.5.5 from a public CDN and its public signaling service to establish a WebRTC data channel. No app-owned server, accounts or persistent chat storage. Room codes are not authentication. Keep both tabs open. Direct connections may fail on restrictive networks because no dedicated TURN service is configured. Reload and create a new room after disconnection. Local mode is available as a fallback. Custom challenges and scores are session-only.
 
-## Important
-
-This is a **local turn-based** game. It does not synchronize scores or prompts between different browsers. For long-distance play, share a call or chat and copy prompts to your friend. No personal data is sent to a server. Custom cards stay in the browser where they were entered.
-
-## GitHub Pages setup
-
-In **Settings → Pages**, under **Build and deployment**, set **Source: Deploy from a branch**, **Branch: main**, **Folder: /(root)**, then **Save**. Your game will be available at `https://kamleshsande85.github.io/miles-apart/` after deployment.
-
-Made to brighten someone's day, with kindness and no pressure.
+## Hosting
+Static HTML on GitHub Pages, main branch, root folder. No build step.
