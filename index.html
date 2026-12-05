@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#211831">
+<meta name="description" content="A feel-good Truth or Dare game for friends, near or far.">
+<title>Miles Apart, Still Together 💜</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#513369,#18152d 65%);color:#fff;font:16px system-ui,sans-serif;min-height:100vh}main{max-width:680px;margin:auto;padding:28px 18px}header{text-align:center}small{color:#e2c5fa;letter-spacing:3px}h1{font-size:clamp(32px,7vw,52px);line-height:1.05;margin:16px 0}p{color:#e0d8eb;line-height:1.5}.panel{background:#ffffff0d;border:1px solid #ffffff25;border-radius:24px;padding:20px;margin:16px 0;box-shadow:0 12px 40px #0003}.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1}input,select,textarea,button{font:inherit;border-radius:13px;padding:12px;border:1px solid #ffffff30;min-width:0}input,select,textarea{background:#211a38;color:white;width:100%}button{cursor:pointer;background:#e6c5ff;color:#29183e;font-weight:700}button.alt{background:#ffffff12;color:white}button:disabled{opacity:.4;cursor:default}button:hover:not(:disabled){filter:brightness(1.12)}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #f9b8dc;outline-offset:2px}#prompt{font-size:25px;min-height:115px;display:grid;place-items:center;text-align:center;animation:pop .3s ease;overflow-wrap:anywhere}#kind{color:#f9b8dc;text-transform:uppercase;letter-spacing:2px}#turn{font-weight:bold}details summary{cursor:pointer}textarea{margin:12px 0}footer{text-align:center;color:#c7b8d8;font-size:13px}@keyframes pop{from{opacity:0;transform:scale(.95)}to{opacity:1;transform:scale(1)}}@media(prefers-reduced-motion:reduce){*{animation:none!important}}.spark{position:fixed;pointer-events:none;animation:fall 1s forwards}@keyframes fall{to{transform:translateY(180px) rotate(120deg);opacity:0}}
+</style>
+</head>
+<body>
+<main>
+<header><small>A LITTLE JOY ACROSS THE MILES</small><h1>Miles Apart,<br>Still Together 💜</h1><p>Distance is real. So is friendship. No pressure, just a little fun.</p></header>
+<section class="panel"><div class="row"><input id="p1" aria-label="Player one" placeholder="Your name" maxlength="30"><input id="p2" aria-label="Player two" placeholder="Friend's name" maxlength="30"></div><p id="score"></p><div id="turn"></div></section>
+<section class="panel">
+<div class="row"><button onclick="draw('truth')">💬 Truth</button><button onclick="draw('dare')">⚡ Dare</button><button onclick="draw('surprise')">🎲 Surprise</button></div>
+<p id="kind">Ready?</p><div id="prompt" aria-live="polite">Pick a card and let the fun begin.</div>
+<div class="row"><button id="done" disabled onclick="finish(true)">✓ Done +1</button><button id="skip" class="alt" disabled onclick="finish(false)">Skip / next turn</button></div>
+<p><button class="alt" style="width:100%" onclick="draw('mood')">🌈 I need a mood boost</button></p>
+<button class="alt" style="width:100%" onclick="share()">Copy current challenge to chat</button><p id="status" role="status"></p>
+</section>
+<section class="panel"><details><summary>✨ Add your own challenge</summary><p>Custom cards stay on this device.</p><select id="type" aria-label="Challenge type"><option value="truth">Truth</option><option value="dare">Dare</option><option value="mood">Mood booster</option></select><textarea id="custom" maxlength="300" placeholder="Write your own challenge..."></textarea><button onclick="add()">Add to deck</button><p id="added" role="status"></p></details></section>
+<section class="panel"><button class="alt" onclick="reset()">Reset game</button><p>Play on a call or copy challenges into your chat. One device hosts the turns and scores. Skip anything you don't want to do.</p></section>
+<footer>Made for friendship, not competition. ♡</footer>
+</main>
+<script>
+const decks={
+truth:['What is the funniest memory we share?','What tiny thing made you smile recently?','What would your perfect lazy day look like?','Which song describes your mood today?','What is your most ridiculous childhood belief?','If we could teleport anywhere, where would we go?','What is a silly talent you secretly have?','What food could you eat every day?','What fictional character are you most like?','What is one thing you wish people understood about you?','What is your funniest autocorrect fail?','What would you name a pet dragon?','What is a small win you are proud of?','What would our friendship movie be called?','What is your dream weekend?','What is a compliment you still remember?','Which meme describes you today?','What is something you are looking forward to?','What is the weirdest food combination you like?','What would make today a little better?'],
+dare:['Send three emojis that tell a story. Let your friend guess.','Draw a cat in 20 seconds and show it if you want.','Invent a superhero name for your friend.','Describe your day like a dramatic movie trailer.','Make up a terrible joke.','Find an object nearby and give it a funny sales pitch.','Speak like a robot for one sentence.','Send a song recommendation.','Invent a secret friendship handshake using emojis.','Make a five-word poem about pizza.','Try a tongue twister three times.','Give your friend a fictional award.','Describe a movie badly and let your friend guess.','Make up a funny weather forecast for your mood.','Send a wholesome meme if you have one.','Name five animals in ten seconds.','Invent a new ice cream flavor.','Tell a story using only five words.','Give yourself a kind compliment.','Create a silly nickname for a fictional character.'],
+mood:['You do not have to be cheerful to be good company.','Take a sip of water if you feel like it.','Pick a comforting song and listen together.','Name one tiny thing you are grateful for, or just pass.','Imagine your ideal cozy room. Describe it together.','Choose a virtual hug, high five, or quiet company.','No points needed. Take a moment for yourself.','Share a favorite happy memory, if you want.','Plan an imaginary trip together.','You are allowed to have an off day.']
+};
+const $=id=>document.getElementById(id);
+let custom={truth:[],dare:[],mood:[]};
+try{let c=JSON.parse(localStorage.getItem('miles-cards'));if(c)for(let k in custom)if(Array.isArray(c[k]))custom[k]=c[k].filter(x=>typeof x==='string')}catch{}
+let turn=0,score=[0,0],active=false,used={truth:[],dare:[],mood:[]};
+const names=()=>[$('p1').value.trim()||'Player 1',$('p2').value.trim()||'Player 2'];
+function render(){let n=names();$('turn').textContent=n[turn]+"’s turn";$('score').textContent=n[0]+': '+score[0]+'  •  '+n[1]+': '+score[1];$('done').disabled=$('skip').disabled=!active}
+['p1','p2'].forEach(id=>$(id).addEventListener('input',render));
+function draw(k){if(k==='surprise')k=['truth','dare','mood'][Math.floor(Math.random()*3)];let all=[...decks[k],...custom[k]],pool=all.filter(x=>!used[k].includes(x));if(!pool.length){used[k]=[];pool=all}let q=pool[Math.floor(Math.random()*pool.length)];used[k].push(q);$('kind').textContent=k==='mood'?'Mood booster':k;$('prompt').textContent=q;$('status').textContent='';active=true;render()}
+function finish(ok){if(!active)return;if(ok){score[turn]++;for(let i=0;i<18;i++){let s=document.createElement('span');s.className='spark';s.textContent=['✨','💜','🎉'][i%3];s.style.left=Math.random()*95+'vw';s.style.top=Math.random()*50+'vh';document.body.append(s);setTimeout(()=>s.remove(),1000)}}turn=1-turn;active=false;$('kind').textContent='Next round';$('prompt').textContent=ok?'Nicely done! Pick another card.':'All good. Your comfort comes first.';render()}
+function add(){let q=$('custom').value.trim();if(!q)return;custom[$('type').value].push(q);try{localStorage.setItem('miles-cards',JSON.stringify(custom));$('added').textContent='Added and saved!'}catch{$('added').textContent='Added for this session.'}$('custom').value=''}
+async function share(){let msg='Miles Apart 💜 | '+$('kind').textContent+' | '+$('prompt').textContent;try{await navigator.clipboard.writeText(msg);$('status').textContent='Copied! Paste it into your chat.'}catch{$('status').textContent=msg}}
+function reset(){turn=0;score=[0,0];active=false;used={truth:[],dare:[],mood:[]};$('kind').textContent='Ready?';$('prompt').textContent='Pick a card and let the fun begin.';$('status').textContent='';render()}
+render();
+</script>
+</body>
+</html>
